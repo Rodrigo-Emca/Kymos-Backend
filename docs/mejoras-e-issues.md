@@ -6,7 +6,7 @@ Registro vivo del backlog y seguimiento de mejoras técnicas, funcionales e issu
 
 | # | Título | Tipo | Estado |
 | :-: | :--- | :--- | :--- |
-| 01 | Persistencia real de récords y partidas en base de datos (SQLite / PostgreSQL) | Mejora | No realizada |
+| 01 | Conectar pool PostgreSQL de Supabase y primeras tablas de Kymos | Mejora | No realizada |
 | 02 | Tipado estricto con TypeScript y contratos compartidos con `Kymos-Frontend` | Mejora | No realizada |
 | 03 | Autenticación y perfiles de jugador | Mejora | No realizada |
 | 04 | Capa en tiempo real (WebSockets) para sincronización multijugador | Mejora | No realizada |
@@ -15,20 +15,20 @@ Registro vivo del backlog y seguimiento de mejoras técnicas, funcionales e issu
 
 ---
 
-### 01 - Persistencia real de récords y partidas en base de datos (SQLite / PostgreSQL)
+### 01 - Conectar pool PostgreSQL de Supabase y primeras tablas de Kymos
 
 - **Tipo:** Mejora
 - **Prioridad:** Alta
 - **Estado:** No realizada
 
 #### 1. Problema / Mejora que dispara este desarrollo
-Actualmente `src/records-service.js` almacena los récords en memoria, por lo que se pierden al reiniciar el proceso del servidor.
+La conectividad con Supabase (Auth, Data API y Session Pooler IPv4) ya fue verificada en `.env`, pero `Kymos-Backend` todavía no tiene driver `pg` ni migraciones SQL para las tablas iniciales (`players`, `saves`) separadas por `DB_SCHEMA`.
 
 #### 2. Solución / Desarrollo propuesto
-Introducir una interfaz de repositorio (`RecordsRepository`) respaldada por SQLite (para desarrollo local simple) o PostgreSQL (para producción), manteniendo el servicio desacoplado del motor de almacenamiento.
+Agregar cliente PostgreSQL (`pg`) configurado contra `DATABASE_URL` y `DB_SCHEMA` (`dev` / `develop` / `public`), crear las primeras migraciones SQL en `supabase/migrations/` y exponer un healthcheck extendido con `SELECT NOW()`.
 
 #### 3. Test / Criterio de verificación
-Tests de integración verificando escritura, lectura del Top 5 y persistencia tras reiniciar el servidor.
+Tests unitarios con repositorios en memoria bajo `npm test` y verificación de lectura/escritura real contra el schema `dev` de Supabase.
 
 ---
 

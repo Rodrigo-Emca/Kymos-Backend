@@ -19,9 +19,7 @@ Servidor y API oficial de **Kymos**, diseñado de forma desacoplada para dar sop
 
 ## Endpoints iniciales (`v0.1.0`)
 
-* `GET /api/health` — Estado del servicio, nombre y versión activa desde `package.json`.
-* `GET /api/records` — Resumen del ranking (`bestTimeSeconds`, historial reciente y `topRecords`).
-* `POST /api/records` — Valida y registra una nueva victoria (`score`, `timeSeconds`, `playerName?`, `characterId?`).
+* `GET /api/health` — Estado del servicio, nombre, versión activa desde `package.json` y `schema` de BD configurado.
 
 ## Documentación y Versionado
 
