@@ -25,6 +25,7 @@ Servidor y API oficial de **Kymos**, diseñado de forma desacoplada para dar sop
 
 ## Documentación y Versionado
 
+* **Guía de Base de Datos (Supabase y Schemas):** [docs/guia-base-de-datos-supabase.md](./docs/guia-base-de-datos-supabase.md)
 * **Historial incremental de desarrollos:** carpeta [docs/](./docs/)
 * **Backlog de mejoras e issues:** [docs/mejoras-e-issues.md](./docs/mejoras-e-issues.md)
 * **Control de versiones:** [CHANGELOG.md](./CHANGELOG.md) (fuente única de verdad: `"version"` en [package.json](./package.json))
