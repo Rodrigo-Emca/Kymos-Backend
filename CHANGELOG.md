@@ -6,6 +6,15 @@ Todos los cambios relevantes de este repositorio se documentan en este archivo s
 
 ## [Unreleased]
 
+### Agregado
+- Carga automática de `.env` (`src/config.js`), plantilla `.env.example` y guía de arquitectura **Supabase + Schemas** (`dev` / `develop` / `public`) en `docs/guia-base-de-datos-supabase.md` (`docs/01 - Limpieza de base arcade y preparación para Supabase.md`).
+
+### Cambiado
+- `GET /api/health` ahora informa el `schema` de base de datos activo y habilita cabecera `Authorization` en CORS para futuros tokens JWT de Supabase Auth.
+
+### Eliminado
+- Servicio en memoria `src/records-service.js` y endpoints `/api/records` heredados del prototipo arcade 2D anterior.
+
 ## [0.1.0] - 2026-12-03
 
 ### Agregado
