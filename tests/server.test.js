@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
-import { createAppServer } from '../src/server.js';
-import { loadConfig } from '../src/config.js';
+import { createAppServer } from '../src/app.js';
+import { loadConfig } from '../src/config/index.js';
 
-describe('API HTTP base de Kymos-Backend', () => {
+describe('API HTTP modular de Kymos-Backend', () => {
   let server;
   let baseUrl;
 
@@ -19,13 +19,14 @@ describe('API HTTP base de Kymos-Backend', () => {
     await new Promise((resolve) => server.close(resolve));
   });
 
-  it('GET /api/health responde 200 con versión, servicio y estado ok', async () => {
+  it('GET /api/health responde 200 con versión, servicio, schema y estado ok', async () => {
     const res = await fetch(`${baseUrl}/api/health`);
     assert.equal(res.status, 200);
     const data = await res.json();
     assert.equal(data.status, 'ok');
     assert.equal(data.service, 'kymos-backend');
     assert.equal(data.version, '0.1.0');
+    assert.equal(data.schema, 'dev');
   });
 
   it('devuelve 404 en rutas desconocidas', async () => {
