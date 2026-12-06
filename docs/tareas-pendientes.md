@@ -1,0 +1,68 @@
+# Tareas Pendientes — Kymos Backend
+
+Tablero vivo de tareas planificadas, en curso y completadas de **Kymos-Backend**. Cada tarea lleva ID correlativo (`T-001`, `T-002`...), prioridad, rama asociada (`#NNN`) y criterio claro de cierre.
+
+## Resumen rápido
+
+| ID | Tarea | Prioridad | Rama | Estado |
+| :-: | :--- | :---: | :---: | :--- |
+| T-001 | Definir arquitectura modular por capas y sistema de seguimiento en `docs/` | Alta | `#002` | Completada (03/12/2026) |
+| T-002 | Crear módulo `src/db/` con pool PostgreSQL (`pg`) y soporte de `DB_SCHEMA` | Alta | Pendiente | Pendiente |
+| T-003 | Definir migraciones SQL iniciales (`players` y `saves`) en `supabase/migrations/` | Alta | Pendiente | Pendiente |
+| T-004 | Implementar middleware de verificación de JWT de Supabase Auth (`src/modules/auth/`) | Alta | Pendiente | Pendiente |
+| T-005 | Implementar endpoints de guardado y sincronización (`GET/PUT /api/saves`) con `saveVersion` | Alta | Pendiente | Pendiente |
+| T-006 | Preparar módulo inicial de misiones y progreso del Libro de Tareas (`src/modules/quests/`) | Media | Pendiente | Pendiente |
+
+---
+
+### T-001 - Definir arquitectura modular por capas y sistema de seguimiento en `docs/`
+- **Prioridad:** Alta
+- **Rama:** `002-refactor-arquitectura-modular-y-documentacion`
+- **Estado:** Completada el 03/12/2026
+- **Descripción:** Dividir `src/` en `config/`, `http/`, `modules/health/` y `app.js`, y crear tableros de tareas, bugs y arquitectura.
+- **Criterio de cierre:** Todos los archivos en `src/` pequeños y con una sola responsabilidad, `npm run check` y `npm test` en verde.
+
+---
+
+### T-002 - Crear módulo `src/db/` con pool PostgreSQL (`pg`) y soporte de `DB_SCHEMA`
+- **Prioridad:** Alta
+- **Rama:** Por asignar
+- **Estado:** Pendiente
+- **Descripción:** Instalar `pg`, configurar conexión TLS contra el Session Pooler de Supabase y aplicar `search_path` según `DB_SCHEMA` (`dev`, `develop`, `public`).
+- **Criterio de cierre:** Consulta `SELECT NOW()` autenticada contra `DB_SCHEMA=dev` y tests unitarios de configuración en verde.
+
+---
+
+### T-003 - Definir migraciones SQL iniciales (`players` y `saves`) en `supabase/migrations/`
+- **Prioridad:** Alta
+- **Rama:** Por asignar
+- **Estado:** Pendiente
+- **Descripción:** Escribir migraciones SQL idempotentes con RLS habilitado para perfiles de jugador y partidas guardadas (`save_version`, `updated_at`, `payload jsonb`).
+- **Criterio de cierre:** Migración aplicada y validada primero en schema `dev` sin afectar `public`.
+
+---
+
+### T-004 - Implementar middleware de verificación de JWT de Supabase Auth (`src/modules/auth/`)
+- **Prioridad:** Alta
+- **Rama:** Por asignar
+- **Estado:** Pendiente
+- **Descripción:** Validar tokens Bearer emitidos por Supabase Auth (Google / Email) antes de acceder a rutas privadas de jugador o guardado.
+- **Criterio de cierre:** Tests unitarios cubriendo token válido, ausente, malformado y expirado (`401 Unauthorized`).
+
+---
+
+### T-005 - Implementar endpoints de guardado y sincronización (`GET/PUT /api/saves`) con `saveVersion`
+- **Prioridad:** Alta
+- **Rama:** Por asignar
+- **Estado:** Pendiente
+- **Descripción:** Crear `src/modules/saves/` (`routes`, `service`, `repository`) con control optimista de conflictos (`409 Conflict` cuando la versión local está desactualizada respecto a la nube).
+- **Criterio de cierre:** Tests del servicio de sincronización + pruebas HTTP pasando bajo `npm test`.
+
+---
+
+### T-006 - Preparar módulo inicial de misiones y progreso del Libro de Tareas (`src/modules/quests/`)
+- **Prioridad:** Media
+- **Rama:** Por asignar
+- **Estado:** Pendiente
+- **Descripción:** Modelar misiones principales y literarias secundarias con estados (`available`, `active`, `completed`) validados por el servidor.
+- **Criterio de cierre:** Tests unitarios del motor de estados de misiones en `tests/`.
