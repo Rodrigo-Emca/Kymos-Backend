@@ -12,6 +12,7 @@ Tablero vivo de tareas planificadas, en curso y completadas de **Kymos-Backend**
 | T-004 | Implementar middleware de verificación de JWT de Supabase Auth (`src/modules/auth/`) | Alta | Pendiente | Pendiente |
 | T-005 | Implementar endpoints de guardado y sincronización (`GET/PUT /api/saves`) con `saveVersion` | Alta | Pendiente | Pendiente |
 | T-006 | Preparar módulo inicial de misiones y progreso del Libro de Tareas (`src/modules/quests/`) | Media | Pendiente | Pendiente |
+| T-007 | Implementar unicidad global de nombres de personaje (`GET /api/characters/check-name` + índice `UNIQUE (lower(name))`) | Alta | `#006` | Pendiente *(depende de T-002/T-003)* |
 
 ---
 
@@ -66,3 +67,12 @@ Tablero vivo de tareas planificadas, en curso y completadas de **Kymos-Backend**
 - **Estado:** Pendiente
 - **Descripción:** Modelar misiones principales y literarias secundarias con estados (`available`, `active`, `completed`) validados por el servidor.
 - **Criterio de cierre:** Tests unitarios del motor de estados de misiones en `tests/`.
+
+---
+
+### T-007 - Implementar unicidad global de nombres de personaje (`src/modules/characters/`)
+- **Prioridad:** Alta
+- **Rama:** `006-feature-seleccion-y-creacion-de-personajes`
+- **Estado:** Pendiente *(requiere T-002 pool PostgreSQL y T-003 tabla inicial para persistencia global real)*
+- **Descripción:** Exponer validación y reserva atómica de nombres únicos de personaje (`GET /api/characters/check-name?name=...` y `POST /api/characters`) garantizando unicidad global insensible a mayúsculas/minúsculas (`UNIQUE (lower(name))`) en PostgreSQL (`DB_SCHEMA=dev`/`develop`/`public`) para que ningún jugador repita el nombre de otro.
+- **Criterio de cierre:** Tests HTTP y de servicio validando nombre disponible (`200`), nombre repetido con distinta capitalización (`409 Conflict`) y nombre inválido (`400 Bad Request`).
