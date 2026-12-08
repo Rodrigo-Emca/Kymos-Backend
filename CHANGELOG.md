@@ -7,6 +7,7 @@ Todos los cambios relevantes de este repositorio se documentan en este archivo s
 ## [Unreleased]
 
 ### Agregado
+- **Adaptador serverless para Vercel (`#007`, `api/index.js`, `vercel.json`):** `createRequestHandler()` en `src/app.js`, endpoint informativo `GET /`, soporte transparente de `req.body` en `readJsonBody` y pruebas unitarias del handler serverless (`docs/03 - Adaptador serverless Vercel para despliegue continuo.md`).
 - **Arquitectura modular y sistema de seguimiento (`src/` y `docs/`):** separación en `config/`, `http/` (`cors`, `responses`, `router`), `modules/health/` y `app.js`, más `docs/README.md`, `docs/arquitectura-modular.md`, `docs/tareas-pendientes.md` y `docs/bugs-y-errores.md` (`docs/02 - Arquitectura modular y sistema de seguimiento de Backend.md`).
 - Carga automática de `.env` (`src/config/env.js`), plantilla `.env.example` y guía de arquitectura **Supabase + Schemas** (`dev` / `develop` / `public`) en `docs/guia-base-de-datos-supabase.md` (`docs/01 - Limpieza de base arcade y preparación para Supabase.md`).
 
