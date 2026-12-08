@@ -11,10 +11,10 @@ export function buildRouter(config) {
   return router;
 }
 
-export function createAppServer({ config = loadConfig(), router = buildRouter(config) } = {}) {
-  return createServer(async (req, res) => {
+export function createRequestHandler({ config = loadConfig(), router = buildRouter(config) } = {}) {
+  return async (req, res) => {
     const method = req.method ?? 'GET';
-    const url = new URL(req.url ?? '/', `http://${req.headers.host ?? 'localhost'}`);
+    const url = new URL(req.url ?? '/', `http://${req.headers?.host ?? 'localhost'}`);
 
     if (method === 'OPTIONS') {
       sendPreflight(res, config.corsOrigin);
@@ -33,5 +33,9 @@ export function createAppServer({ config = loadConfig(), router = buildRouter(co
       const statusCode = typeof error?.statusCode === 'number' ? error.statusCode : 500;
       sendError(res, statusCode, error?.message ?? 'Error interno del servidor.', config.corsOrigin);
     }
-  });
+  };
+}
+
+export function createAppServer({ config = loadConfig(), router = buildRouter(config) } = {}) {
+  return createServer(createRequestHandler({ config, router }));
 }

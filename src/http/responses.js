@@ -17,6 +17,28 @@ export function sendError(res, statusCode, message, corsOrigin = '*', extra = {}
 }
 
 export function readJsonBody(req, maxBytes = DEFAULT_MAX_BODY_BYTES) {
+  // Soporte transparente para runtimes serverless (ej. Vercel) que pueden pre-parsear req.body
+  if (req.body !== undefined) {
+    if (typeof req.body === 'string') {
+      const raw = req.body.trim();
+      if (!raw) {
+        return Promise.reject(
+          Object.assign(new Error('El cuerpo JSON no puede estar vacío.'), { statusCode: 400 })
+        );
+      }
+      try {
+        return Promise.resolve(JSON.parse(raw));
+      } catch {
+        return Promise.reject(
+          Object.assign(new Error('JSON inválido en el cuerpo de la petición.'), { statusCode: 400 })
+        );
+      }
+    }
+    if (req.body && typeof req.body === 'object') {
+      return Promise.resolve(req.body);
+    }
+  }
+
   return new Promise((resolve, reject) => {
     const chunks = [];
     let totalBytes = 0;

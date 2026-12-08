@@ -15,3 +15,4 @@
 * [00 - Inicio del proyecto Backend y arquitectura API base.md](./00%20-%20Inicio%20del%20proyecto%20Backend%20y%20arquitectura%20API%20base.md)
 * [01 - Limpieza de base arcade y preparación para Supabase.md](./01%20-%20Limpieza%20de%20base%20arcade%20y%20preparaci%C3%B3n%20para%20Supabase.md)
 * [02 - Arquitectura modular y sistema de seguimiento de Backend.md](./02%20-%20Arquitectura%20modular%20y%20sistema%20de%20seguimiento%20de%20Backend.md)
+* [03 - Adaptador serverless Vercel para despliegue continuo.md](./03%20-%20Adaptador%20serverless%20Vercel%20para%20despliegue%20continuo.md)
