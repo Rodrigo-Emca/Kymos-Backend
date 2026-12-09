@@ -7,12 +7,13 @@ Tablero vivo de tareas planificadas, en curso y completadas de **Kymos-Backend**
 | ID | Tarea | Prioridad | Rama | Estado |
 | :-: | :--- | :---: | :---: | :--- |
 | T-001 | Definir arquitectura modular por capas y sistema de seguimiento en `docs/` | Alta | `#002` | Completada (03/12/2026) |
-| T-002 | Crear módulo `src/db/` con pool PostgreSQL (`pg`) y soporte de `DB_SCHEMA` | Alta | Pendiente | Pendiente |
+| T-002 | Crear módulo `src/db/` con pool PostgreSQL (`pg`) y soporte de `DB_SCHEMA` | Alta | `#008` | Completada (08/12/2026) |
 | T-003 | Definir migraciones SQL iniciales (`players` y `saves`) en `supabase/migrations/` | Alta | Pendiente | Pendiente |
 | T-004 | Implementar middleware de verificación de JWT de Supabase Auth (`src/modules/auth/`) | Alta | Pendiente | Pendiente |
 | T-005 | Implementar endpoints de guardado y sincronización (`GET/PUT /api/saves`) con `saveVersion` | Alta | Pendiente | Pendiente |
 | T-006 | Preparar módulo inicial de misiones y progreso del Libro de Tareas (`src/modules/quests/`) | Media | Pendiente | Pendiente |
-| T-007 | Implementar unicidad global de nombres de personaje (`GET /api/characters/check-name` + índice `UNIQUE (lower(name))`) | Alta | `#006` | Pendiente *(depende de T-002/T-003)* |
+| T-007 | Implementar unicidad global de nombres de personaje (`GET /api/characters/check-name` + índice `UNIQUE (lower(name))`) | Alta | `#006` | Pendiente *(depende de T-003)* |
+| T-008 | Esquema Supabase del Mundo (`world_*`, `player_world_discovery`), seeder idempotente `dev`, API `/api/world` y motor Dijkstra de viajes | Alta | `#008` | Completada (08/12/2026) |
 
 ---
 
@@ -27,10 +28,10 @@ Tablero vivo de tareas planificadas, en curso y completadas de **Kymos-Backend**
 
 ### T-002 - Crear módulo `src/db/` con pool PostgreSQL (`pg`) y soporte de `DB_SCHEMA`
 - **Prioridad:** Alta
-- **Rama:** Por asignar
-- **Estado:** Pendiente
-- **Descripción:** Instalar `pg`, configurar conexión TLS contra el Session Pooler de Supabase y aplicar `search_path` según `DB_SCHEMA` (`dev`, `develop`, `public`).
-- **Criterio de cierre:** Consulta `SELECT NOW()` autenticada contra `DB_SCHEMA=dev` y tests unitarios de configuración en verde.
+- **Rama:** `008-feature-editor-y-mapa-del-mundo`
+- **Estado:** Completada el 08/12/2026
+- **Descripción:** Instalado `pg`, creado `src/db/pool.js` con conexión TLS contra el Session Pooler de Supabase y validación estricta de `DB_SCHEMA` (`dev`, `develop`, `public`).
+- **Criterio de cierre:** Migración y consultas autenticadas ejecutadas contra `DB_SCHEMA=dev` + tests en verde.
 
 ---
 
@@ -76,3 +77,12 @@ Tablero vivo de tareas planificadas, en curso y completadas de **Kymos-Backend**
 - **Estado:** Pendiente *(requiere T-002 pool PostgreSQL y T-003 tabla inicial para persistencia global real)*
 - **Descripción:** Exponer validación y reserva atómica de nombres únicos de personaje (`GET /api/characters/check-name?name=...` y `POST /api/characters`) garantizando unicidad global insensible a mayúsculas/minúsculas (`UNIQUE (lower(name))`) en PostgreSQL (`DB_SCHEMA=dev`/`develop`/`public`) para que ningún jugador repita el nombre de otro.
 - **Criterio de cierre:** Tests HTTP y de servicio validando nombre disponible (`200`), nombre repetido con distinta capitalización (`409 Conflict`) y nombre inválido (`400 Bad Request`).
+
+---
+
+### T-008 - Esquema Supabase del Mundo, Seeder `dev`, API `/api/world` y Motor de Viajes
+- **Prioridad:** Alta
+- **Rama:** `008-feature-editor-y-mapa-del-mundo`
+- **Estado:** Completada el 08/12/2026
+- **Descripción:** Migración `sql/001_world_atlas.sql` con RLS habilitado (`world_config`, `world_continents`, `world_regions`, `world_settlements`, `world_routes`, `world_settlement_plans`, `player_world_discovery`), seeder idempotente `scripts/seed-world.js` aplicado en `DB_SCHEMA=dev`, y módulo `src/modules/world/` con motor Dijkstra de distancias en km.
+- **Criterio de cierre:** `10/10` tests en memoria en verde + smoke test real contra Supabase `dev` verificado.
