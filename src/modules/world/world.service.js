@@ -3,6 +3,47 @@ import { computeTravelQuote } from './world.travel.js';
 const VALID_STATUSES = new Set(['planificada', 'en_desarrollo', 'disponible']);
 const VALID_KINDS = new Set(['capital', 'ciudad', 'pueblo', 'aldea']);
 const VALID_ROUTE_TYPES = new Set(['road_primary', 'road_secondary', 'sea_route']);
+const VALID_MARKER_CATEGORIES = new Set([
+  'important',
+  'creature',
+  'resource',
+  'treasure',
+  'dungeon',
+  'note',
+]);
+const MAX_CUSTOM_MARKERS = 25;
+const MAX_MARKER_TITLE_LENGTH = 25;
+
+function sanitizeCustomMarkers(value) {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set();
+  const result = [];
+  for (const item of value) {
+    if (result.length >= MAX_CUSTOM_MARKERS) break;
+    if (!item || typeof item !== 'object') continue;
+    const x = Number(item.x);
+    const y = Number(item.y);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
+    const title = String(item.title ?? '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, MAX_MARKER_TITLE_LENGTH);
+    if (!title) continue;
+    const rawId = String(item.id ?? '').trim();
+    const id = rawId && !seen.has(rawId) ? rawId.slice(0, 64) : `mk-${result.length + 1}`;
+    seen.add(id);
+    const category = VALID_MARKER_CATEGORIES.has(item.category) ? item.category : 'important';
+    result.push({
+      id,
+      x: Math.round(Math.max(0, Math.min(1, x)) * 100000) / 100000,
+      y: Math.round(Math.max(0, Math.min(1, y)) * 100000) / 100000,
+      category,
+      title,
+      createdAt: typeof item.createdAt === 'string' ? item.createdAt.slice(0, 40) : new Date().toISOString(),
+    });
+  }
+  return result;
+}
 
 function httpError(statusCode, message) {
   return Object.assign(new Error(message), { statusCode });
@@ -225,24 +266,37 @@ export class WorldService {
   async getPlayerDiscovery(playerId) {
     if (!playerId?.trim()) throw httpError(400, 'playerId es obligatorio.');
     const found = await this.repository.getPlayerDiscovery(playerId.trim());
-    if (found) return found;
+    if (found) {
+      return {
+        ...found,
+        customMarkers: sanitizeCustomMarkers(found.customMarkers),
+      };
+    }
     return {
       playerId: playerId.trim(),
       currentSettlementId: null,
       unlockedRegionIds: [],
       discoveredSettlementIds: [],
       mentionedSettlementIds: [],
+      customMarkers: [],
     };
   }
 
   async savePlayerDiscovery(playerId, body) {
     if (!playerId?.trim()) throw httpError(400, 'playerId es obligatorio.');
     if (!body || typeof body !== 'object') throw httpError(400, 'Cuerpo inválido.');
+    if (Array.isArray(body.customMarkers) && body.customMarkers.length > MAX_CUSTOM_MARKERS) {
+      throw httpError(
+        400,
+        `El máximo permitido de marcadores personales es ${MAX_CUSTOM_MARKERS}.`
+      );
+    }
     return this.repository.savePlayerDiscovery(playerId.trim(), {
       currentSettlementId: body.currentSettlementId ?? null,
       unlockedRegionIds: cleanStringArray(body.unlockedRegionIds) ?? [],
       discoveredSettlementIds: cleanStringArray(body.discoveredSettlementIds) ?? [],
       mentionedSettlementIds: cleanStringArray(body.mentionedSettlementIds) ?? [],
+      customMarkers: sanitizeCustomMarkers(body.customMarkers),
     });
   }
 }

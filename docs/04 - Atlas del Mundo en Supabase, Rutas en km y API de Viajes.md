@@ -1,7 +1,7 @@
 # 04 - Atlas del Mundo en Supabase, Rutas en km y API de Viajes
 
-**Fecha:** 08/12/2026  
-**Rama:** `008-feature-editor-y-mapa-del-mundo` *(etapa en curso — checkpoint Fases B–C)*
+**Fecha:** 08/12/2026 *(ampliado el 09/12/2026)*  
+**Rama:** `008-feature-editor-y-mapa-del-mundo` *(etapa en curso)*
 
 ---
 
@@ -33,7 +33,7 @@ Al incorporar el mapa mundi maestro de Kymos (generado en Azgaar a `4 km/px` sob
   * `GET /api/world/routes?type=&settlementId=`
   * `GET /api/world/travel/quote?from=&to=&allowSea=true|false`
   * `PATCH /api/world/meta`, `PATCH /api/world/continents/:id`, `PATCH /api/world/regions/:id`, `PATCH /api/world/settlements/:id`, `PATCH /api/world/routes/:id`
-  * `GET / PUT /api/world/discovery/:playerId`
+  * `GET / PUT /api/world/discovery/:playerId` *(incluye persistencia de `customMarkers` en columna `custom_markers jsonb` con validación estricta de máximo `25` marcadores, título `≤ 25` caracteres y categorías permitidas).*
 
 ---
 

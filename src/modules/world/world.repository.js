@@ -463,6 +463,7 @@ export class PostgresWorldRepository {
       unlockedRegionIds: toStringArray(row.unlocked_region_ids),
       discoveredSettlementIds: toStringArray(row.discovered_settlement_ids),
       mentionedSettlementIds: toStringArray(row.mentioned_settlement_ids),
+      customMarkers: Array.isArray(row.custom_markers) ? row.custom_markers : [],
     };
   }
 
@@ -470,13 +471,14 @@ export class PostgresWorldRepository {
     const tDisc = qualifyTable(this.schema, 'player_world_discovery');
     const res = await this.pool.query(
       `INSERT INTO ${tDisc} (
-        player_id, current_settlement_id, unlocked_region_ids, discovered_settlement_ids, mentioned_settlement_ids, updated_at
-      ) VALUES ($1, $2, $3::jsonb, $4::jsonb, $5::jsonb, NOW())
+        player_id, current_settlement_id, unlocked_region_ids, discovered_settlement_ids, mentioned_settlement_ids, custom_markers, updated_at
+      ) VALUES ($1, $2, $3::jsonb, $4::jsonb, $5::jsonb, $6::jsonb, NOW())
       ON CONFLICT (player_id) DO UPDATE SET
         current_settlement_id = EXCLUDED.current_settlement_id,
         unlocked_region_ids = EXCLUDED.unlocked_region_ids,
         discovered_settlement_ids = EXCLUDED.discovered_settlement_ids,
         mentioned_settlement_ids = EXCLUDED.mentioned_settlement_ids,
+        custom_markers = EXCLUDED.custom_markers,
         updated_at = NOW()
       RETURNING *`,
       [
@@ -485,6 +487,7 @@ export class PostgresWorldRepository {
         JSON.stringify(state.unlockedRegionIds ?? []),
         JSON.stringify(state.discoveredSettlementIds ?? []),
         JSON.stringify(state.mentionedSettlementIds ?? []),
+        JSON.stringify(state.customMarkers ?? []),
       ]
     );
     const row = res.rows[0];
@@ -494,6 +497,7 @@ export class PostgresWorldRepository {
       unlockedRegionIds: toStringArray(row.unlocked_region_ids),
       discoveredSettlementIds: toStringArray(row.discovered_settlement_ids),
       mentionedSettlementIds: toStringArray(row.mentioned_settlement_ids),
+      customMarkers: Array.isArray(row.custom_markers) ? row.custom_markers : [],
     };
   }
 }
@@ -568,6 +572,7 @@ export class MemoryWorldRepository {
       unlockedRegionIds: [...(state.unlockedRegionIds ?? [])],
       discoveredSettlementIds: [...(state.discoveredSettlementIds ?? [])],
       mentionedSettlementIds: [...(state.mentionedSettlementIds ?? [])],
+      customMarkers: structuredClone(state.customMarkers ?? []),
     };
     this.discovery.set(playerId, saved);
     return structuredClone(saved);

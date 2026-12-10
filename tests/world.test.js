@@ -278,7 +278,7 @@ describe('Módulo HTTP del Mundo y Motor de Viajes (100% en memoria)', () => {
     assert.equal(setData.settlement.areaKm2, 0.13);
   });
 
-  it('GET/PUT /api/world/discovery/:playerId guarda y recupera el estado de descubrimiento del jugador', async () => {
+  it('GET/PUT /api/world/discovery/:playerId guarda y recupera el estado de descubrimiento y marcadores personales (≤25)', async () => {
     const putRes = await fetch(`${baseUrl}/api/world/discovery/player-1`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
@@ -287,6 +287,15 @@ describe('Módulo HTTP del Mundo y Motor de Viajes (100% en memoria)', () => {
         unlockedRegionIds: ['region-1'],
         discoveredSettlementIds: ['settlement-1'],
         mentionedSettlementIds: ['settlement-2'],
+        customMarkers: [
+          {
+            id: 'mk-1',
+            x: 0.215,
+            y: 0.362,
+            category: 'treasure',
+            title: 'Cofre oculto bajo el puente del norte largo',
+          },
+        ],
       }),
     });
     assert.equal(putRes.status, 200);
@@ -296,5 +305,28 @@ describe('Módulo HTTP del Mundo y Motor de Viajes (100% en memoria)', () => {
     const { discovery } = await getRes.json();
     assert.deepEqual(discovery.discoveredSettlementIds, ['settlement-1']);
     assert.deepEqual(discovery.mentionedSettlementIds, ['settlement-2']);
+    assert.equal(discovery.customMarkers.length, 1);
+    assert.equal(discovery.customMarkers[0].category, 'treasure');
+    assert.equal(discovery.customMarkers[0].title.length, 25);
+
+    const overflowMarkers = Array.from({ length: 26 }, (_, i) => ({
+      id: `mk-${i + 1}`,
+      x: 0.2,
+      y: 0.3,
+      category: 'note',
+      title: `Marca ${i + 1}`,
+    }));
+    const overflowRes = await fetch(`${baseUrl}/api/world/discovery/player-1`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        currentSettlementId: 'settlement-1',
+        unlockedRegionIds: ['region-1'],
+        discoveredSettlementIds: ['settlement-1'],
+        mentionedSettlementIds: [],
+        customMarkers: overflowMarkers,
+      }),
+    });
+    assert.equal(overflowRes.status, 400);
   });
 });

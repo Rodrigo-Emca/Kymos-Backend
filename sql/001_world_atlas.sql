@@ -130,8 +130,12 @@ CREATE TABLE IF NOT EXISTS "{{SCHEMA}}"."player_world_discovery" (
   unlocked_region_ids JSONB NOT NULL DEFAULT '[]'::jsonb,
   discovered_settlement_ids JSONB NOT NULL DEFAULT '[]'::jsonb,
   mentioned_settlement_ids JSONB NOT NULL DEFAULT '[]'::jsonb,
+  custom_markers JSONB NOT NULL DEFAULT '[]'::jsonb,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE "{{SCHEMA}}"."player_world_discovery"
+  ADD COLUMN IF NOT EXISTS custom_markers JSONB NOT NULL DEFAULT '[]'::jsonb;
 
 -- Seguridad Supabase: habilitar RLS en todas las tablas del schema
 ALTER TABLE "{{SCHEMA}}"."world_config" ENABLE ROW LEVEL SECURITY;
