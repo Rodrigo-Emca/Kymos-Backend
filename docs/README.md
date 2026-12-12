@@ -16,3 +16,4 @@
 * [01 - Limpieza de base arcade y preparación para Supabase.md](./01%20-%20Limpieza%20de%20base%20arcade%20y%20preparaci%C3%B3n%20para%20Supabase.md)
 * [02 - Arquitectura modular y sistema de seguimiento de Backend.md](./02%20-%20Arquitectura%20modular%20y%20sistema%20de%20seguimiento%20de%20Backend.md)
 * [03 - Adaptador serverless Vercel para despliegue continuo.md](./03%20-%20Adaptador%20serverless%20Vercel%20para%20despliegue%20continuo.md)
+* [04 - Atlas del Mundo en Supabase, Rutas en km y API de Viajes.md](./04%20-%20Atlas%20del%20Mundo%20en%20Supabase%2C%20Rutas%20en%20km%20y%20API%20de%20Viajes.md)

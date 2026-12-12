@@ -6,7 +6,15 @@ Todos los cambios relevantes de este repositorio se documentan en este archivo s
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-11
+
+> **Tipo de versión:** Actualización (`MINOR`) · Sincronizada con `Kymos-Frontend v0.2.0`.
+
 ### Agregado
+- **Atlas del Mundo en Supabase, Rutas en km, API de Viajes y Marcadores Personales (`#008`, `docs/04 - Atlas del Mundo en Supabase, Rutas en km y API de Viajes.md`):**
+  - Pool PostgreSQL (`pg`) con conexión TLS y soporte estricto de `DB_SCHEMA` (`dev`, `develop`, `public`) en `src/db/pool.js` (`T-002`).
+  - Migración SQL idempotente `sql/001_world_atlas.sql` con RLS habilitado (`world_config`, `world_continents`, `world_regions`, `world_settlement_plans`, `world_settlements`, `world_routes` y `player_world_discovery` con columna `custom_markers jsonb`) y seeder idempotente `scripts/seed-world.js` (`T-008`, `T-009`).
+  - Módulo `src/modules/world/` con `GET/PUT /api/world`, `GET /api/world/routes`, `GET /api/world/travel/quote` (motor Dijkstra tierra+mar en `km`), `PATCH /api/world/*` y `GET/PUT /api/world/discovery/:playerId` con validación estricta de hasta `25` marcadores (`≤ 25` chars) y pruebas unitarias en memoria (`tests/world.test.js`).
 - **Adaptador serverless para Vercel (`#007`, `api/index.js`, `vercel.json`):** `createRequestHandler()` en `src/app.js`, endpoint informativo `GET /`, soporte transparente de `req.body` en `readJsonBody` y pruebas unitarias del handler serverless (`docs/03 - Adaptador serverless Vercel para despliegue continuo.md`).
 - **Arquitectura modular y sistema de seguimiento (`src/` y `docs/`):** separación en `config/`, `http/` (`cors`, `responses`, `router`), `modules/health/` y `app.js`, más `docs/README.md`, `docs/arquitectura-modular.md`, `docs/tareas-pendientes.md` y `docs/bugs-y-errores.md` (`docs/02 - Arquitectura modular y sistema de seguimiento de Backend.md`).
 - Carga automática de `.env` (`src/config/env.js`), plantilla `.env.example` y guía de arquitectura **Supabase + Schemas** (`dev` / `develop` / `public`) en `docs/guia-base-de-datos-supabase.md` (`docs/01 - Limpieza de base arcade y preparación para Supabase.md`).
