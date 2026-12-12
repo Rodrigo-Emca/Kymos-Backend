@@ -6,6 +6,13 @@ Todos los cambios relevantes de este repositorio se documentan en este archivo s
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-12
+
+> **Tipo de versión:** Corrección (`PATCH`) · Sincronizada con `Kymos-Frontend v0.2.1` (sin cambios de esquema SQL ni migraciones pendientes).
+
+### Cambiado
+- Sincronización de versión `0.2.1` en espejo con el release de correcciones post-lanzamiento y mejoras UX de `Kymos-Frontend` (`#012`).
+
 ## [0.2.0] - 2026-12-11
 
 > **Tipo de versión:** Actualización (`MINOR`) · Sincronizada con `Kymos-Frontend v0.2.0`.
