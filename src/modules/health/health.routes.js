@@ -10,7 +10,13 @@ export function registerHealthRoutes(router, config) {
         service: config.serviceName,
         version: config.version,
         environment: config.nodeEnv,
-        endpoints: ['/api/health'],
+        endpoints: [
+          '/api/health',
+          '/api/world',
+          '/api/world/routes',
+          '/api/world/travel/quote',
+          '/api/world/discovery/:playerId',
+        ],
       },
       config.corsOrigin
     );

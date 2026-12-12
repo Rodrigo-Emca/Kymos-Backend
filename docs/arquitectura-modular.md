@@ -25,13 +25,19 @@ src/
 │   ├── env.js                       # Parser liviano de .env sin dependencias
 │   └── index.js                     # loadConfig() (puerto, CORS, Supabase, DB_SCHEMA, versión)
 ├── http/
-│   ├── cors.js                      # Cabeceras CORS y manejo de OPTIONS
+│   ├── cors.js                      # Cabeceras CORS (incl. PATCH) y manejo de OPTIONS
 │   ├── responses.js                 # Helpers sendJson(), sendError(), readJsonBody()
-│   └── router.js                    # Enrutador modular por método + ruta
-├── db/                              # (Futuro) Pool PostgreSQL de Supabase y manejo de DB_SCHEMA
+│   └── router.js                    # Enrutador modular por método + parámetros (:id)
+├── db/
+│   └── pool.js                      # Pool PostgreSQL (pg) con TLS y qualifyTable(schema, table)
 └── modules/                         # Módulos verticales de negocio (uno por dominio)
     ├── health/
-    │   └── health.routes.js         # GET /api/health
+    │   └── health.routes.js         # GET /, GET /api/health
+    ├── world/
+    │   ├── world.travel.js          # Motor puro Dijkstra de distancias en km y tarifas base
+    │   ├── world.repository.js      # PostgresWorldRepository (DB_SCHEMA) + MemoryWorldRepository
+    │   ├── world.service.js         # Reglas de negocio (scope dev/playable, validaciones)
+    │   └── world.routes.js          # Endpoints /api/world, /routes, /travel/quote, /discovery
     └── (futuro: auth/, players/, saves/, farm/, quests/, economy/)
 ```
 
