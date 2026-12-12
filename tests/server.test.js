@@ -31,12 +31,13 @@ describe('API HTTP modular de Kymos-Backend', () => {
   });
 
   it('GET /api/health responde 200 con versión, servicio, schema y estado ok', async () => {
+    const expectedVersion = loadConfig({}, { loadDotEnv: false }).version;
     const res = await fetch(`${baseUrl}/api/health`);
     assert.equal(res.status, 200);
     const data = await res.json();
     assert.equal(data.status, 'ok');
     assert.equal(data.service, 'kymos-backend');
-    assert.equal(data.version, '0.1.0');
+    assert.equal(data.version, expectedVersion);
     assert.equal(data.schema, 'dev');
   });
 
